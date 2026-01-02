@@ -1,0 +1,475 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a472a 0%, #2d5016 50%, #0f2027 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 3em;
+    color: #ff6b6b;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 3px 3px 6px rgba(255, 107, 107, 0.5),
+                     0 0 20px rgba(255, 107, 107, 0.3);
+    }
+    50% {
+        text-shadow: 3px 3px 6px rgba(255, 107, 107, 0.8),
+                     0 0 30px rgba(255, 107, 107, 0.6);
+    }
+}
+
+header p {
+    font-size: 1.2em;
+    color: #a8e6cf;
+    margin-top: 10px;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+}
+
+.video-container {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+#webcam {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #000;
+}
+
+.elf-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    perspective: 1000px;
+}
+
+.elf-wrapper {
+    position: relative;
+    width: 300px;
+    height: 500px;
+    margin: 0 auto;
+    animation: dance 1s ease-in-out infinite;
+}
+
+@keyframes dance {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(0) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+.elf-body {
+    position: relative;
+    width: 100%;
+    height: 200px;
+}
+
+.elf-head {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    background: #ffd1a3;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #e6b080;
+    z-index: 10;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+#faceCanvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.elf-hat {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+}
+
+.hat-top {
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 100px solid #c41e3a;
+    position: relative;
+    animation: hatWiggle 0.5s ease-in-out infinite;
+}
+
+@keyframes hatWiggle {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+.hat-brim {
+    width: 160px;
+    height: 15px;
+    background: white;
+    border-radius: 10px;
+    position: relative;
+    top: -5px;
+    left: -20px;
+}
+
+.hat-pompom {
+    width: 25px;
+    height: 25px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.elf-ears {
+    position: absolute;
+    width: 100%;
+    top: 80px;
+}
+
+.ear {
+    position: absolute;
+    width: 40px;
+    height: 60px;
+    background: #ffd1a3;
+    border: 3px solid #e6b080;
+    z-index: 5;
+}
+
+.ear.left {
+    left: -15px;
+    border-radius: 50% 30% 30% 50%;
+    transform: rotate(-20deg);
+}
+
+.ear.right {
+    right: -15px;
+    border-radius: 30% 50% 50% 30%;
+    transform: rotate(20deg);
+}
+
+.ear::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 20px solid #e6b080;
+    top: -5px;
+}
+
+.ear.left::after {
+    left: 5px;
+    transform: rotate(-10deg);
+}
+
+.ear.right::after {
+    right: 5px;
+    transform: rotate(10deg);
+}
+
+.elf-torso {
+    position: absolute;
+    top: 180px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 180px;
+}
+
+.elf-shirt {
+    width: 100%;
+    height: 140px;
+    background: linear-gradient(135deg, #2d7a2d 0%, #1e5a1e 100%);
+    border-radius: 10px;
+    position: relative;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.elf-shirt::before,
+.elf-shirt::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 80px;
+    background: #2d7a2d;
+    top: 20px;
+    border-radius: 15px;
+}
+
+.elf-shirt::before {
+    left: -25px;
+    animation: armLeft 0.5s ease-in-out infinite;
+}
+
+.elf-shirt::after {
+    right: -25px;
+    animation: armRight 0.5s ease-in-out infinite;
+}
+
+@keyframes armLeft {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(-20deg);
+    }
+}
+
+@keyframes armRight {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(20deg);
+    }
+}
+
+.elf-belt {
+    position: absolute;
+    bottom: 40px;
+    width: 100%;
+    height: 20px;
+    background: #000;
+    border: 2px solid #ffd700;
+}
+
+.elf-belt::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 25px;
+    background: #ffd700;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 3px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.elf-legs {
+    position: absolute;
+    top: 360px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.leg {
+    width: 35px;
+    height: 100px;
+    background: linear-gradient(180deg, #2d7a2d 0%, #1e5a1e 100%);
+    border-radius: 10px;
+    position: relative;
+}
+
+.leg.left {
+    animation: legLeft 0.5s ease-in-out infinite;
+}
+
+.leg.right {
+    animation: legRight 0.5s ease-in-out infinite;
+}
+
+@keyframes legLeft {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes legRight {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+.elf-feet {
+    position: absolute;
+    top: 455px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.foot {
+    width: 50px;
+    height: 30px;
+    background: #c41e3a;
+    border-radius: 50% 50% 0 0;
+    position: relative;
+    border: 3px solid #8b1329;
+}
+
+.foot::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 15px;
+    background: #c41e3a;
+    border-radius: 50%;
+    top: 10px;
+}
+
+.foot.left::after {
+    left: -20px;
+}
+
+.foot.right::after {
+    right: -20px;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#elfCanvas {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+
+    .elf-wrapper {
+        transform: scale(0.8);
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}

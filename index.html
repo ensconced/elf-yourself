@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dancing Elf Face - Elf Yourself!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎄 Dancing Elf Face 🎄</h1>
+            <p>Turn yourself into a dancing elf!</p>
+        </header>
+
+        <div class="controls">
+            <button id="startCamera" class="btn btn-primary">Start Camera</button>
+            <button id="capturePhoto" class="btn btn-success" disabled>Capture & Elfify!</button>
+            <button id="reset" class="btn btn-secondary" style="display: none;">Try Again</button>
+            <label class="btn btn-info">
+                <input type="file" id="uploadImage" accept="image/*" style="display: none;">
+                Upload Photo
+            </label>
+        </div>
+
+        <div class="video-container" id="videoContainer">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="canvas" style="display: none;"></canvas>
+        </div>
+
+        <div class="elf-container" id="elfContainer" style="display: none;">
+            <div class="elf-wrapper">
+                <canvas id="elfCanvas"></canvas>
+                <div class="elf-body">
+                    <div class="elf-head">
+                        <canvas id="faceCanvas"></canvas>
+                    </div>
+                    <div class="elf-hat">
+                        <div class="hat-top"></div>
+                        <div class="hat-brim"></div>
+                        <div class="hat-pompom"></div>
+                    </div>
+                    <div class="elf-ears">
+                        <div class="ear left"></div>
+                        <div class="ear right"></div>
+                    </div>
+                </div>
+                <div class="elf-torso">
+                    <div class="elf-shirt"></div>
+                    <div class="elf-belt"></div>
+                </div>
+                <div class="elf-legs">
+                    <div class="leg left"></div>
+                    <div class="leg right"></div>
+                </div>
+                <div class="elf-feet">
+                    <div class="foot left"></div>
+                    <div class="foot right"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Detecting face magic...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1620248357/camera_utils.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
